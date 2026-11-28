@@ -20,8 +20,7 @@ return {
 	["AdditionalCurseOnEnemiesDelve"] = {
 		"You can apply an additional Curse",
 		["categories"] = {
-			"Shield",
-			"Gloves",
+			"Body Armour"
 		},
 	},
 	["AuraEffectOnEnemiesDelve_____"] = {
@@ -71,6 +70,7 @@ return {
 		"Corrupted Blood cannot be inflicted on you",
 		["categories"] = {
 			"Shield",
+			"Gloves"
 		},
 	},
 	["CurseAreaOfEffectDelve"] = {
@@ -209,6 +209,8 @@ return {
 			"One Handed Sword",
 			"One Handed Axe",
 			"One Handed Mace",
+			"Dagger: Rune Dagger",
+			"Sceptre",
 		},
 	},
 	["LocalChaosDamageHybridTwoHandDelve"] = {
@@ -232,6 +234,8 @@ return {
 			"One Handed Sword",
 			"One Handed Axe",
 			"One Handed Mace",
+			"Dagger: Rune Dagger",
+			"Sceptre",
 		},
 	},
 	["LocalColdDamageHybridTwoHandDelve"] = {
@@ -255,6 +259,8 @@ return {
 			"One Handed Sword",
 			"One Handed Axe",
 			"One Handed Mace",
+			"Dagger: Rune Dagger",
+			"Sceptre",
 		},
 	},
 	["LocalFireDamageHybridTwoHandDelve"] = {
@@ -279,6 +285,7 @@ return {
 		"+2 to Level of Socketed Minion Gems",
 		["categories"] = {
 			"Boots",
+			"Gloves"
 		},
 	},
 	["LocalLightningDamageHybridDelve"] = {
@@ -291,6 +298,8 @@ return {
 			"One Handed Sword",
 			"One Handed Axe",
 			"One Handed Mace",
+			"Dagger: Rune Dagger",
+			"Sceptre",
 		},
 	},
 	["LocalLightningDamageHybridTwoHandDelve"] = {
@@ -314,6 +323,7 @@ return {
 		"(10-15)% increased maximum Mana",
 		["categories"] = {
 			"Amulet",
+			"Ring",
 		},
 	},
 	["MaximumMinionCountSkeletonDelve"] = {
@@ -350,6 +360,7 @@ return {
 		"Minions deal (25-35)% increased Damage",
 		["categories"] = {
 			"Ring",
+			"Amulet"
 		},
 	},
 	["MinionLargerAggroRadiusDelve"] = {
@@ -369,6 +380,7 @@ return {
 		["categories"] = {
 			"Helmet",
 			"Boots",
+			"Gloves"
 		},
 	},
 	["PhysicalDamageConvertedToColdDelve"] = {
@@ -401,6 +413,8 @@ return {
 		["categories"] = {
 			"Sceptre",
 			"Dagger: Rune Dagger",
+			"Wand",
+			"Dagger",
 		},
 	},
 	["SpellAddedChaosDamageHybridTwoHandDelve"] = {
@@ -416,6 +430,8 @@ return {
 		["categories"] = {
 			"Sceptre",
 			"Dagger: Rune Dagger",
+			"Wand",
+			"Dagger",
 		},
 	},
 	["SpellAddedColdDamageHybridTwoHandDelve"] = {
@@ -431,6 +447,8 @@ return {
 		["categories"] = {
 			"Sceptre",
 			"Dagger: Rune Dagger",
+			"Wand",
+			"Dagger",
 		},
 	},
 	["SpellAddedFireDamageHybridTwoHandDelve"] = {
@@ -446,6 +464,8 @@ return {
 		["categories"] = {
 			"Sceptre",
 			"Dagger: Rune Dagger",
+			"Wand",
+			"Dagger",
 		},
 	},
 	["SpellAddedLightningDamageHybridTwoHandDelve"] = {
@@ -461,6 +481,8 @@ return {
 		["categories"] = {
 			"Sceptre",
 			"Dagger: Rune Dagger",
+			"Wand",
+			"Dagger",
 		},
 	},
 	["SpellAddedPhysicalDamageHybridTwoHandDelve"] = {
@@ -481,6 +503,38 @@ return {
 		"Chaos Resistance is Zero",
 		["categories"] = {
 			"Helmet",
+		},
+	},
+	["ManaRegenerationDelve"] = {
+		"(30-50)% increased Mana Regeneration Rate",
+		["categories"] = {
+			"Boots",
+			"Gloves",
+			"Helmet"
+		}
+	},
+	["ReducedPhysicalDamageTakenDelve"] = {
+		"(3-5)% additional Physical Damage Reduction",
+		["categories"] = {
+			"Helmet",
+		}
+	},
+	["MaximumMinionCountAmuletZombieDelve"] = {
+		"+1 to maximum number of Raised Zombies",
+		["categories"] = {
+			"Amulet",
+		},
+	},
+	["MaximumMinionCountAmuletSkeletonDelve__"]  = {
+		"+1 to maximum number of Skeletons",
+		["categories"] = {
+			"Amulet",
+		},
+	},
+	["PhysicalDamageLifeLeechDelve"] = {
+		"0.4% of Physical Damage Leeched as Life",
+		["categories"] = {
+			"Ring",
 		},
 	},
 }
