@@ -1577,7 +1577,7 @@ end
 local function searchModsInExplicit(groupNames, affectedEssences, self)
 	-- In ModExplicit.lua, the table structure is:
 	-- ["Intelligence1"] = { type = "Suffix", affix = "of the Pupil", "+(8-12) to Intelligence", statOrder = { 1206 }, level = 1, group = "Intelligence", weightKey = { "ring", "amulet", ..., "default", }, weightVal = { 1000, 1000, ..., 0 }, modTags = { "attribute" }, tradeHashes = { [328541901] = { "+(8-12) to Intelligence" }, } },
-	local modData = require("Data.ModExplicit")
+	local modData = self.explicitMods
 	local results = {}
 	
 	-- Build a set of group names for fast lookup
@@ -1675,7 +1675,7 @@ local function collectEssences(statIndex, self)
 		::continue::
 	end
 	
-	local essenceData = require("Data.Essence")
+	local essenceData = self.essenceMods
 	local affectedEssences = {}
 	for _, essenceInfo in pairs(essenceData) do
 		local essenceType = essenceInfo.type
@@ -1699,6 +1699,8 @@ local StatFinderTabClass = newClass("StatFinderTab", "ControlHost", "Control")
 function StatFinderTabClass:StatFinderTab(build)
 	self:ControlHost()
 	self:Control()
+	self.explicitMods = build.data.itemMods.Explicit
+	self.essenceMods = build.data.essences
 	
 	-- todo: perhaps remove this, currently not using this
 	-- Total content height for scroll clamping (populated at end of each Draw* pass)
