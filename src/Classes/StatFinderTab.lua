@@ -121,6 +121,31 @@ local ESSENCE_ITEM_KEY_TO_ITEM_TYPE = {
 	["Wand"] = {type = ItemBaseType.WAND, tags = {}},
 }
 
+local DELVE_ITEM_KEY_TO_ITEM_TYPE = {
+	["Amulet"] = {type = ItemBaseType.AMULET, tags = {}},
+	["Belt"] = {type = ItemBaseType.BELT, tags = {}},			-- no delve mod on belt at this point of time [3.30]
+	["Body Armour"] = {type = ItemBaseType.BODY_ARMOUR, tags = {}},
+	["Boots"] = {type = ItemBaseType.BOOTS, tags = {}},
+	["Bow"] = {type = ItemBaseType.BOW, tags = {}},
+	["Claw"] = {type = ItemBaseType.CLAW, tags = {}},
+	["Dagger"] = {type = ItemBaseType.DAGGER, tags = {}},
+	["Dagger: Rune Dagger"] = {type = ItemBaseType.DAGGER, tags = {}}, -- all delve mods which have Dagger category also have the "rune dagger" category [3.30]
+	["Gloves"] = {type = ItemBaseType.GLOVES, tags = {}},
+	["Helmet"] = {type = ItemBaseType.HELMET, tags = {}},
+	["One Handed Axe"] = {type = ItemBaseType.AXE, tags = {TierTags.ONE_HANDED}},
+	["One Handed Mace"] = {type = ItemBaseType.MACE, tags = {TierTags.ONE_HANDED}},
+	["One Handed Sword"] = {type = ItemBaseType.SWORD, tags = {TierTags.ONE_HANDED}},
+	["Quiver"] = {type = ItemBaseType.QUIVER, tags = {}},		-- no delve mod on quiver at this point of time [3.30]
+	["Ring"] = {type = ItemBaseType.RING, tags = {}},
+	["Sceptre"] = {type = ItemBaseType.SCEPTRE, tags = {}},
+	["Shield"] = {type = ItemBaseType.SHIELD, tags = {}},
+	["Staff"] = {type = ItemBaseType.STAFF, tags = {}},
+	["Two Handed Axe"] = {type = ItemBaseType.AXE, tags = {TierTags.TWO_HANDED}},
+	["Two Handed Mace"] = {type = ItemBaseType.MACE, tags = {TierTags.TWO_HANDED}},
+	["Two Handed Sword"] = {type = ItemBaseType.SWORD, tags = {TierTags.TWO_HANDED}},
+	["Wand"] = {type = ItemBaseType.WAND, tags = {}},
+}
+
 local TIER_TAG_TO_NAME_MAP = {
 	[TierTags.NATURAL] = "NATURAL",
 	[TierTags.DEX_BASE] = "DEX",
@@ -1095,7 +1120,7 @@ local supportedStatsList = {
 	{
 		label = "Attack Speed",
 		groups = {
-			{property = "searchFlat", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {}, essenceTypes = {}, delve = {},},
 			-- todo: do we want to somehow distinguish the local and global mods?
 			-- todo: what about the insanity essence mods and desolation essence 
 			-- ""AttackAndCastSpeedDuringFlaskEffect", "AttackCastSpeedPerNearbyEnemy" -- essence of desolation or legacy essence
@@ -1104,22 +1129,22 @@ local supportedStatsList = {
 											  "IncreasedAttackSpeedSupported", "IncreasedAttackAndCastSpeedSupported", "AttackSpeedDuringFlaskEffect",
 											  "LocalIncreasedAttackSpeedMultistrike", "LocalIncreasedAttackSpeedFasterAttacks", "LocalIncreasedAttackSpeedOnslaught",
 											  "AttackSpeedDoubleDamage", "AttackSpeedKilledRecently", "AttackSpeedHitRecently", "LocalIncreasedPhysicalDamagePercentAndAttackSpeed",
-											  "AttackSpeedWithFortify", "AttackSpeedIfEnemyKilledRecently", "IncreasedAttackAndCastSpeedSupportedMaven"}, essenceTypes = {15, 21}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+											  "AttackSpeedWithFortify", "AttackSpeedIfEnemyKilledRecently", "IncreasedAttackAndCastSpeedSupportedMaven"}, essenceTypes = {15, 21}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Cast Speed",
 		groups = {
-			{property = "searchFlat", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {}, essenceTypes = {}, delve = {},},
 			-- "AttackAndCastSpeedDuringFlaskEffect", "AttackCastSpeedPerNearbyEnemy" -- essence of desolation or legacy essence
 			-- "IncreasedCastSpeedAddedChaos" -- incursion mod
 			-- "AttackAndCastSpeed" -- not sure what is this
 			{property = "searchInc", names = {"IncreasedCastSpeed", "IncreasedCastSpeedFishing", "SocketedGemsHaveMoreAttackAndCastSpeed",
 											  "IncreasedCastSpeedSupported", "IncreasedAttackAndCastSpeedSupported", "CastSpeedDuringFlaskEffect",
 											  "IncreasedCastSpeedSpellEcho", "IncreasedCastSpeedFasterCasting", "IncreasedCastSpeedTwoHandedAvoidInterruption",
-											  "IncreasedCastSpeedTwoHandedKilledRecently", "CastSpeedIfEnemyKilledRecently", "IncreasedAttackAndCastSpeedSupportedMaven"}, essenceTypes = {15,16,21}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+											  "IncreasedCastSpeedTwoHandedKilledRecently", "CastSpeedIfEnemyKilledRecently", "IncreasedAttackAndCastSpeedSupportedMaven"}, essenceTypes = {15,16,21}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
@@ -1127,18 +1152,18 @@ local supportedStatsList = {
 		groups = {
 			-- "IncreasedLifeAndPercent" -- incursion mod
 			{property = "searchFlat", names = {"IncreasedLife", "LocalBaseArmourAndLife", "LocalBaseEvasionRatingAndLife", "LocalBaseEnergyShieldAndLife", "LocalBaseWardAndLife",
-											   "LocalBaseArmourEnergyShieldAndLife", "LocalBaseArmourEvasionRatingAndLife", "LocalBaseEvasionRatingEnergyShieldAndLife"}, essenceTypes = {2}},
-			{property = "searchInc", names = {"MaximumLifeIncreasePercent"}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+											   "LocalBaseArmourEnergyShieldAndLife", "LocalBaseArmourEvasionRatingAndLife", "LocalBaseEvasionRatingEnergyShieldAndLife"}, essenceTypes = {2}, delve = {},},
+			{property = "searchInc", names = {"MaximumLifeIncreasePercent"}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Mana",
 		groups = {
 			-- "IncreasedManaAndPercent", "IncreasedManaAndOnHit", "IncreasedManaAndRegen", "IncreasedManaAndReservation", "IncreasedManaAndCost", "IncreasedManaAndCostNew", "IncreasedManaAndDegenGracePeriod", "IncreasedManaAndBaseCost" -- incursion
-			{property = "searchFlat", names = {"IncreasedMana", "LocalBaseEnergyShieldAndMana", "WeaponSpellDamageAndMana", "TwoHandedWeaponSpellDamageAndMana", "MinionDamageOnWeaponAndMana"}, essenceTypes = {16}},
-			{property = "searchInc", names = {"MaximumManaIncreasePercent", "MaximumManaIncreaseShaper", "MaximumManaIncreasePercentMaven"}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {"IncreasedMana", "LocalBaseEnergyShieldAndMana", "WeaponSpellDamageAndMana", "TwoHandedWeaponSpellDamageAndMana", "MinionDamageOnWeaponAndMana"}, essenceTypes = {16}, delve = {},},
+			{property = "searchInc", names = {"MaximumManaIncreasePercent", "MaximumManaIncreaseShaper", "MaximumManaIncreasePercentMaven"}, essenceTypes = {}, delve = {"MaximumManaIncreasePercentDelve_"}},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
@@ -1146,58 +1171,58 @@ local supportedStatsList = {
 		groups = {
 			-- "EnergyShieldAndPercent", "EnergyShieldAndRegen",  -- incursion mod
 			{property = "searchFlat", names = {"EnergyShield", "LocalEnergyShield", "LocalBaseArmourAndEnergyShield", "LocalBaseEvasionRatingAndEnergyShield",
-											   "LocalBaseArmourEnergyShieldAndLife", "LocalBaseEnergyShieldAndLife", "LocalBaseEnergyShieldAndMana", }, essenceTypes = {1}},
+											   "LocalBaseArmourEnergyShieldAndLife", "LocalBaseEnergyShieldAndLife", "LocalBaseEnergyShieldAndMana", }, essenceTypes = {1}, delve = {},},
 			{property = "searchInc", names = {"GlobalEnergyShieldPercent", "LocalEnergyShieldPercent", "LocalArmourAndEnergyShield", "LocalEvasionAndEnergyShield",
 											  "LocalArmourAndEvasionAndEnergyShield", "LocalEnergyShieldAndStunRecoveryPercent", "LocalArmourAndEnergyShieldAndStunRecovery",
-											  "LocalEvasionAndEnergyShieldAndStunRecovery", "LocalArmourAndEvasionAndEnergyShieldAndStunRecovery", "MaximumEnergyShieldFromBodyArmour"}, essenceTypes = {1}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+											  "LocalEvasionAndEnergyShieldAndStunRecovery", "LocalArmourAndEvasionAndEnergyShieldAndStunRecovery", "MaximumEnergyShieldFromBodyArmour"}, essenceTypes = {1}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Fire Resistance",
 		groups = {
 			-- "FireResistancePhysTakenAsFire", "FireResistanceLeech", "FireResistanceAilments", "FireResistanceEnemyLeech" -- incursion mod
-			{property = "searchFlat", names = {"FireResistance",  "AllResistances", "MaximumResistances", "AllResistancesMaven"}, essenceTypes = {5}},
-			{property = "searchInc", names = {}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {"FireResistance",  "AllResistances", "MaximumResistances", "AllResistancesMaven"}, essenceTypes = {5}, delve = {},},
+			{property = "searchInc", names = {}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Cold Resistance",
 		groups = {
 			-- "ColdResistancePhysTakenAsCold", "ColdResistanceLeech", "ColdResistanceAilments", "ColdResistanceEnemyLeech" -- incursion mod
-			{property = "searchFlat", names = {"ColdResistance", "AllResistances", "MaximumResistances", "AllResistancesMaven"}, essenceTypes = {0}},
-			{property = "searchInc", names = {}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {"ColdResistance", "AllResistances", "MaximumResistances", "AllResistancesMaven"}, essenceTypes = {0}, delve = {},},
+			{property = "searchInc", names = {}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Lightning Resistance",
 		groups = {
 			-- "LightningResistancePhysTakenAsLightning", "LightningResistanceLeech", "LightningResistanceAilments", "LightningResistanceEnemyLeech" -- incursion mod
-			{property = "searchFlat", names = {"LightningResistance", "AllResistances", "MaximumResistances", "AllResistancesMaven", "MaximumLightningResistance"}, essenceTypes = {10}},
-			{property = "searchInc", names = {}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {"LightningResistance", "AllResistances", "MaximumResistances", "AllResistancesMaven", "MaximumLightningResistance"}, essenceTypes = {10}, delve = {},},
+			{property = "searchInc", names = {}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Chaos Resistance",
 		groups = {
 			-- "ChaosResistanceDamageOverTime" -- incursion mod
-			{property = "searchFlat", names = {"ChaosResistance", "ChaosResistanceWhileUsingFlask", "MaximumChaosResistance", "MaximumResistances", ""}, essenceTypes = {19, 23}},
-			{property = "searchInc", names = {}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {"ChaosResistance", "ChaosResistanceWhileUsingFlask", "MaximumChaosResistance", "MaximumResistances", ""}, essenceTypes = {19, 23}, delve = {},},
+			{property = "searchInc", names = {}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Evasion Rating",
 		groups = {
 			{property = "searchFlat", names = {"EvasionRating", "LocalEvasionRating", "LocalBaseArmourAndEvasionRating", "LocalBaseEvasionRatingAndEnergyShield",
-											   "LocalBaseArmourEvasionRatingAndLife", "LocalBaseEvasionRatingEnergyShieldAndLife", "LocalBaseEvasionRatingAndLife"}, essenceTypes = {}},
+											   "LocalBaseArmourEvasionRatingAndLife", "LocalBaseEvasionRatingEnergyShieldAndLife", "LocalBaseEvasionRatingAndLife"}, essenceTypes = {}, delve = {},},
 			{property = "searchInc", names = {"LocalEvasionRatingIncreasePercent", "LocalArmourAndEvasion", "LocalEvasionAndEnergyShield", "LocalArmourAndEvasionAndEnergyShield",
 											  "LocalEvasionRatingAndStunRecoveryIncreasePercent", "LocalArmourAndEvasionAndStunRecovery", "LocalEvasionAndEnergyShieldAndStunRecovery",
-											  "LocalArmourAndEvasionAndEnergyShieldAndStunRecovery", "GlobalEvasionRatingPercent"}, essenceTypes = {11}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+											  "LocalArmourAndEvasionAndEnergyShieldAndStunRecovery", "GlobalEvasionRatingPercent"}, essenceTypes = {11}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
@@ -1205,11 +1230,11 @@ local supportedStatsList = {
 		groups = {
 			-- LocalPhysicalDamageReductionRatingPercentAndBlockChance -- ??
 			{property = "searchFlat", names = {"PhysicalDamageReductionRating", "LocalPhysicalDamageReductionRating", "LocalBaseArmourAndEvasionRating", "LocalBaseArmourAndEnergyShield", "LocalBaseArmourEvasionRatingAndLife",
-											   "LocalBaseArmourEnergyShieldAndLife", "LocalBaseArmourAndLife"}, essenceTypes = {}},
+											   "LocalBaseArmourEnergyShieldAndLife", "LocalBaseArmourAndLife"}, essenceTypes = {}, delve = {},},
 			{property = "searchInc", names = {"GlobalPhysicalDamageReductionRatingPercent", "LocalPhysicalDamageReductionRatingPercent", "LocalArmourAndEnergyShield", "LocalArmourAndEvasion",
 											  "LocalArmourAndEvasionAndEnergyShield", "LocalPhysicalDamageReductionRatingAndStunRecoveryPercent", "LocalArmourAndEnergyShieldAndStunRecovery",
-											  "LocalArmourAndEvasionAndStunRecovery", "LocalArmourAndEvasionAndEnergyShieldAndStunRecovery", "GlobalPhysicalDamageReductionRatingPercent",  }, essenceTypes = {17}}, 
-			{property = "searchMore", names = {}, essenceTypes = {}},
+											  "LocalArmourAndEvasionAndStunRecovery", "LocalArmourAndEvasionAndEnergyShieldAndStunRecovery", "GlobalPhysicalDamageReductionRatingPercent",  }, essenceTypes = {17}, delve = {},}, 
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
@@ -1218,22 +1243,22 @@ local supportedStatsList = {
 			{property = "searchFlat", names = {"CriticalStrikeMultiplier", "CriticalStrikeMultiplierWithBows", "SocketedSpellCriticalMultiplier", "SocketedAttackCriticalMultiplier",
 											   "CriticalStrikeMultiplierSupported", "CriticalMultiplierSupportedTwoHanded", "CriticalStrikeMultiplierIfBlockedRecentlyUber",
 											   "CriticalStrikeChanceTwoHandedCritMultiRecently", "CriticalStrikeMultiplierAgainstEnemiesOnFullLife", "LocalIncreasedPhysicalDamagePercentAndCritMulti",
-											   "CriticalStrikeMultiplierIfEnemySlainRecently", "CriticalStrikeMultiplierAgainstEnemiesOnFullLife"}, essenceTypes = {18}},
-			{property = "searchInc", names = {}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+											   "CriticalStrikeMultiplierIfEnemySlainRecently", "CriticalStrikeMultiplierAgainstEnemiesOnFullLife"}, essenceTypes = {18}, delve = {},},
+			{property = "searchInc", names = {}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Critical Strike Chance",
 		groups = {
 			{property = "searchFlat", names = {"SocketedSkillsCriticalChance", "SocketedSpellCriticalStrikeChance", "SocketedAttackCriticalStrikeChance",
-											   "AdditionalCriticalStrikeChanceWithAttacks", "AdditionalCriticalStrikeChanceWithSpells", }, essenceTypes = {22}},
+											   "AdditionalCriticalStrikeChanceWithAttacks", "AdditionalCriticalStrikeChanceWithSpells", }, essenceTypes = {22}, delve = {},},
 			{property = "searchInc", names = {"CriticalStrikeChance", "CriticalStrikeChanceWithBows", "SpellCriticalStrikeChance", "LocalCriticalStrikeChance",
 											  "CriticalStrikeChanceSupported", "CriticalStrikeChanceTwoHandedCritChanceRecently", "CriticalStrikeChanceSpellsSupported",
 											  "CriticalStrikeChanceSpellsTwoHandedPowerCharge", "CriticalStrikeChanceIfNoCriticalStrikeDealtRecentlyUber",
 											  "CriticalStrikeChanceAgainstPoisonedEnemies", "CriticalChanceAgainstBlindedEnemies", "CriticalStrikeChanceIfKilledRecently",
-											  "CritChanceShockedEnemies", "LocalIncreasedPhysicalDamagePercentAndCritChance"}, essenceTypes = {13, 18}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+											  "CritChanceShockedEnemies", "LocalIncreasedPhysicalDamagePercentAndCritChance"}, essenceTypes = {13, 18}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
@@ -1241,34 +1266,34 @@ local supportedStatsList = {
 		groups = {
 			-- "MovementVelocitySpeed", "MovementVelocityDodge", "MovementVelocitySpellDodge" -- incursion mod
 			-- "MovementSpeedOnBurningChilledShockedGround", "MovementSpeedPerNearbyEnemyEssence1" -- essence of desolation
-			{property = "searchFlat", names = {}, essenceTypes = {}},
-			{property = "searchInc", names = {"MovementVelocity", "MovementSpeedDuringFlaskEffect", "MovementSpeedIfHitRecently"}, essenceTypes = {21}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {}, essenceTypes = {}, delve = {},},
+			{property = "searchInc", names = {"MovementVelocity", "MovementSpeedDuringFlaskEffect", "MovementSpeedIfHitRecently"}, essenceTypes = {21}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Intelligence",
 		groups = {
 			-- "DexterityAndIntelligence", "HybridStrInt", "HybridDexInt", "StrengthIntelligenceForJewel", "StrengthAndIntelligence" -- different files
-			{property = "searchFlat", names = {"Intelligence", "AllAttributes"}, essenceTypes = {14}},
-			{property = "searchInc", names = {"PercentageIntelligence", "PercentageIntelligenceMaven", "PercentageAllAttributes"}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {"Intelligence", "AllAttributes"}, essenceTypes = {14}, delve = {},},
+			{property = "searchInc", names = {"PercentageIntelligence", "PercentageIntelligenceMaven", "PercentageAllAttributes"}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Strength",
 		groups = {
-			{property = "searchFlat", names = {"Strength", "AllAttributes"}, essenceTypes = {9}},
-			{property = "searchInc", names = {"PercentageStrength", "PercentageStrengthMaven", "PercentageAllAttributes"}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {"Strength", "AllAttributes"}, essenceTypes = {9}, delve = {},},
+			{property = "searchInc", names = {"PercentageStrength", "PercentageStrengthMaven", "PercentageAllAttributes"}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Dexterity",
 		groups = {
-			{property = "searchFlat", names = {"Dexterity", "AllAttributes"}, essenceTypes = {4}},
-			{property = "searchInc", names = {"PercentageDexterity", "PercentageDexterityMaven", "PercentageAllAttributes"}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {"Dexterity", "AllAttributes"}, essenceTypes = {4}, delve = {},},
+			{property = "searchInc", names = {"PercentageDexterity", "PercentageDexterityMaven", "PercentageAllAttributes"}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
@@ -1279,21 +1304,21 @@ local supportedStatsList = {
 			-- "PrideReservation", "DeterminationReservation", "PurityOfFireReservation", "HatredReservation", "GraceReservation", "PurityOfIceReservation", "MalevolenceReservation" -- probably legacy
 			-- "ArcticArmourReservationCost", "ArcticArmourReservationEfficiency" -- tul body armour old and new: 
 			-- "DeepwaterSwordAngerReservation" -- allflame did not go core, so currently legacy
-			{property = "searchFlat", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {}, essenceTypes = {}, delve = {},},
 			{property = "searchInc", names = {"ManaReservationEfficiency", "DisplaySocketedGemsGetReducedReservation", "WrathReservationEfficiency",
 											  "DisciplineReservationEfficiency", "PurityOfLightningReservationEfficiency", "ZealotryReservationEfficiency",
 											  "AngerReservationEfficiency", "PrideReservationEfficiency", "DeterminationReservationEfficiency", "PurityOfFireReservationEfficiency",
-											  "HatredReservationEfficiency", "GraceReservationEfficiency", "PurityOfIceReservationEfficiency", "MalevolenceReservationEfficiency", }, essenceTypes = {13}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+											  "HatredReservationEfficiency", "GraceReservationEfficiency", "PurityOfIceReservationEfficiency", "MalevolenceReservationEfficiency", }, essenceTypes = {13}, delve = {"LifeReservationEfficiencyDelve", "ReducedManaReservationsCostDelve_"}},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Spell Suppression",
 		groups = {
 			-- "ChanceToSuppressSpellsOld", "ChanceToSuppressSpellsMavenOld" -- legacy
-			{property = "searchFlat", names = {"ChanceToSuppressSpells", "SpellDamageSuppressed"}, essenceTypes = {}},
-			{property = "searchInc", names = {}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {"ChanceToSuppressSpells", "SpellDamageSuppressed"}, essenceTypes = {}, delve = {},},
+			{property = "searchInc", names = {}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
@@ -1301,18 +1326,18 @@ local supportedStatsList = {
 		groups = {
 			-- "ReducedPhysicalDamageTakenMaven" -- legacy
 			-- "AdditionalPhysicalDamageReductionDuringFlaskEffect" -- essence of desolation or legacy essence
-			{property = "searchFlat", names = {}, essenceTypes = {}},
-			{property = "searchInc", names = {"ReducedPhysicalDamageTaken"}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {}, essenceTypes = {}, delve = {},},
+			{property = "searchInc", names = {"ReducedPhysicalDamageTaken"}, essenceTypes = {}, delve = {"ReducedPhysicalDamageTakenDelve"},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Damage from Crits",
 		groups = {
 			-- ReducedCriticalStrikeDamageTaken -- influence legacy
-			{property = "searchFlat", names = {}, essenceTypes = {}},
-			{property = "searchInc", names = {"ReducedExtraDamageFromCrits", "ReducedDamageFromCriticalStrikesPerEnduranceCharge"}, essenceTypes = {22}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {}, essenceTypes = {}, delve = {},},
+			{property = "searchInc", names = {"ReducedExtraDamageFromCrits", "ReducedDamageFromCriticalStrikesPerEnduranceCharge"}, essenceTypes = {22}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
@@ -1320,18 +1345,18 @@ local supportedStatsList = {
 		groups = {
 			-- "PhysicalDamageTakenAsFirePercent", "PhysicalDamageTakenAsCold", "PhysicalDamageTakenAsFirePercent" -- legacy
 			-- "FireResistancePhysTakenAsFire", "ColdResistancePhysTakenAsCold", "LightningResistancePhysTakenAsLightning", -- incursion mod and perhaps also legacy
-			{property = "searchFlat", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {}, essenceTypes = {}, delve = {},},
 			{property = "searchInc", names = {"PhysicalDamageTakenAsFireUber", "PhysicalDamageTakenAsColdUber", "PhysicalDamageTakenAsLightningUber", "PhysicalDamageTakenAsChaosUber",
-											  "PhysicalDamageTakenAsFireUberMaven", "PhysicalDamageTakenAsColdUberMaven", "PhysicalDamageTakenAsLightningUberMaven", "PhysicalDamageTakenAsChaosUberMaven"}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+											  "PhysicalDamageTakenAsFireUberMaven", "PhysicalDamageTakenAsColdUberMaven", "PhysicalDamageTakenAsLightningUberMaven", "PhysicalDamageTakenAsChaosUberMaven"}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 	{
 		label = "Physical Damage",
 		groups = {
-			{property = "searchFlat", names = {}, essenceTypes = {}},
-			{property = "searchInc", names = {}, essenceTypes = {}},
-			{property = "searchMore", names = {}, essenceTypes = {}},
+			{property = "searchFlat", names = {}, essenceTypes = {}, delve = {},},
+			{property = "searchInc", names = {}, essenceTypes = {}, delve = {},},
+			{property = "searchMore", names = {}, essenceTypes = {}, delve = {},},
 		}
 	},
 }
@@ -1620,6 +1645,52 @@ local function searchModsInExplicit(groupNames, affectedEssences, self)
 	return results
 end
 
+-- Search ModExplicit for mods matching the given group names and filters
+local function searchDelveMods(delveModKeys, self)
+	local modData = self.delveMods
+	local dropOnlyInfo = require("Data.DelveDropOnly")
+
+	for _, delveModKey in ipairs(delveModKeys) do
+		local dropOnlyMod = dropOnlyInfo[delveModKey]
+		if dropOnlyMod == nil then goto continue end
+		local dataMod = modData[delveModKey]
+		if dataMod == nil then goto continue end
+
+		local spawnsOnItems = {}
+		local itemTypeTagMap = {}
+		
+		-- first we add all item types with false value
+		for _, itemType in ipairs(WEIGHT_KEY_INFO["default"].adds) do
+			spawnsOnItems[itemType] = false
+		end
+		for _, item in ipairs(dropOnlyMod.categories) do
+			local delveItemInfo = DELVE_ITEM_KEY_TO_ITEM_TYPE[item]
+			spawnsOnItems[delveItemInfo.type] = true
+			if not itemTypeTagMap[delveItemInfo.type] then
+				itemTypeTagMap[delveItemInfo.type] = {}
+			end
+			for _, tag in ipairs(delveItemInfo.tags) do
+				table.insert(itemTypeTagMap[delveItemInfo.type], tag)
+			end
+		
+    	end
+		-- currently we have only one-hand / two-hand tags possible for tags -> if both 1h and 2h tags are present can spawn on all variants
+		for itemType, canSpawn in pairs(spawnsOnItems) do
+			if canSpawn == true then
+				if isValueInArray(itemTypeTagMap[itemType], TierTags.TWO_HANDED) and isValueInArray(itemTypeTagMap[itemType], TierTags.ONE_HANDED) then
+					itemTypeTagMap[itemType] = {}
+				end
+				table.insert(itemTypeTagMap[itemType], TierTags.DELVE)
+			end
+		end
+
+		local modKey = ModClass.getModKey(delveModKey)
+		local parsedTier = new("Tier"):Tier(delveModKey, dataMod.affix or "", dataMod[1] or "", dataMod.level or 0, spawnsOnItems, itemTypeTagMap)
+		self.searchResults[modKey] = new( "Mod"):Mod(modKey, dataMod.type or "N/A", dataMod.group or "", spawnsOnItems, {parsedTier})
+		::continue::
+	end
+end
+
 -- Collect group names based on selected stat and active filters
 local function collectGroupNames(statIndex, self)
 	if statIndex <= 1 then
@@ -1687,6 +1758,30 @@ local function collectEssences(statIndex, self)
 	return affectedEssences
 end
 
+local function collectDelveModKeys(statIndex, self)
+	if statIndex <= 1 then return {} end
+	local statEntry = supportedStatsList[statIndex]
+	if not statEntry then return {} end
+	local delveModKeys = {}
+	for _, group in ipairs(statEntry.groups) do
+		-- Respect Flat/Inc/More filters
+		if group.property == "searchFlat" and not self.searchFlat then
+			goto continue
+		end
+		if group.property == "searchInc" and not self.searchInc then
+			goto continue
+		end
+		if group.property == "searchMore" and not self.searchMore then
+			goto continue
+		end
+		for _, delveModKey in ipairs(group.delve) do
+			table.insert(delveModKeys, delveModKey)
+		end
+	::continue::
+	end
+	return delveModKeys
+end
+
 
 -- Displaying results related functions  ================================================================================================================================================================================
 
@@ -1701,6 +1796,7 @@ function StatFinderTabClass:StatFinderTab(build)
 	self:Control()
 	self.explicitMods = build.data.itemMods.Explicit
 	self.essenceMods = build.data.essences
+	self.delveMods = build.data.itemMods.Delve
 	
 	-- todo: perhaps remove this, currently not using this
 	-- Total content height for scroll clamping (populated at end of each Draw* pass)
@@ -1969,6 +2065,8 @@ function StatFinderTabClass:runSearch()
 	end
 	local affectedEssences = collectEssences(self.selectedStatIndex, self)
 	self.searchResults = searchModsInExplicit(groupNames, affectedEssences, self)
+	local delveModKeys = collectDelveModKeys(self.selectedStatIndex, self)
+	searchDelveMods(delveModKeys, self)
 	self.groupedResults = groupModsByItemType(self)
 	-- Reset expanded state on new search
 	self.expandedGroups = {}
